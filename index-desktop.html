@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>豪士藜麦吐司 · DIY 工坊</title>
+<script>
+(function(){
+  var d=document.documentElement;
+  function set(){var w=Math.min(d.clientWidth||375,414);d.style.fontSize=(w/375*100)+'px'}
+  set();window.addEventListener('resize',set);window.addEventListener('orientationchange',function(){setTimeout(set,200)});
+})();
+</script>
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+   ============================================================ */
+:root {
+  --pink:#FF6B8A; --blue:#4B9CD3; --yel:#FFD93D; --coral:#FF6B35;
+  --mint:#7EC8A0; --black:#1A1A1A; --white:#FFFAF5; --cream:#FFF8EC;
+  --strip:repeating-linear-gradient(90deg,#1A1A1A 0,#1A1A1A 0.06rem,#FFFAF5 0.06rem,#FFFAF5 0.12rem);
+  --dots:radial-gradient(circle,#FF6B8A 0.02rem,transparent 0.02rem);
+  --safe-b:env(safe-area-inset-bottom,0.16rem);
+  --safe-t:env(safe-area-inset-top,0);
+  --glass-bg:rgba(255,255,255,0.55);
+  --glass-bg-light:rgba(255,255,255,0.35);
+  --glass-border:rgba(255,255,255,0.6);
+  --glass-shadow:0 0.08rem 0.32rem rgba(0,0,0,0.06), 0 0.02rem 0.08rem rgba(0,0,0,0.04);
+  --glass-blur:blur(0.12rem);
+  --spring-ease:cubic-bezier(0.34,1.56,0.64,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--white);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+
+/* ===== ANIMATED BACKGROUND ORBS (for glassmorphism depth) ===== */
+.bg-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(0.6rem);opacity:0.5;will-change:transform}
+.bg-orb.o1{width:2.2rem;height:2.2rem;background:radial-gradient(circle,rgba(255,107,138,.35),rgba(255,107,138,0));top:-0.3rem;left:-0.5rem;animation:orbFloat 8s ease-in-out infinite}
+.bg-orb.o2{width:1.8rem;height:1.8rem;background:radial-gradient(circle,rgba(75,156,211,.3),rgba(75,156,211,0));top:25%;right:-0.4rem;animation:orbFloat 10s ease-in-out 1s infinite}
+.bg-orb.o3{width:2rem;height:2rem;background:radial-gradient(circle,rgba(255,217,61,.3),rgba(255,217,61,0));bottom:15%;left:10%;animation:orbFloat 9s ease-in-out 2s infinite}
+.bg-orb.o4{width:1.5rem;height:1.5rem;background:radial-gradient(circle,rgba(126,200,160,.25),rgba(126,200,160,0));bottom:30%;right:5%;animation:orbFloat 11s ease-in-out 3s infinite}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(0.15rem,-0.2rem) scale(1.08)}50%{transform:translate(-0.1rem,-0.05rem) scale(0.94)}75%{transform:translate(0.1rem,0.12rem) scale(1.04)}}
+
+/* ===== GEOMETRIC MEMPHIS DECORATIONS (pseudo-3D) ===== */
+.geo-shape{position:fixed;pointer-events:none;z-index:0;will-change:transform}
+.geo-shape.g1{top:3%;left:3%;width:0.32rem;height:0.32rem;background:var(--pink);border:0.03rem solid var(--black);border-radius:0.06rem;transform:rotate(45deg);animation:geoFloat 7s ease-in-out infinite;opacity:.65;
+  box-shadow:0.04rem 0.04rem 0 rgba(26,26,26,.25)}
+.geo-shape.g2{top:8%;right:5%;width:0.24rem;height:0.24rem;background:var(--blue);border:0.03rem solid var(--black);border-radius:50%;animation:geoFloat 8s ease-in-out .8s infinite;opacity:.6;
+  box-shadow:0.03rem 0.04rem 0 rgba(26,26,26,.2)}
+.geo-shape.g3{top:55%;left:4%;width:0;height:0;border-left:0.14rem solid transparent;border-right:0.14rem solid transparent;border-bottom:0.24rem solid var(--yel);filter:drop-shadow(0.03rem 0.04rem 0 rgba(26,26,26,.3));animation:geoFloat 9s ease-in-out 1.5s infinite;opacity:.55}
+.geo-shape.g4{top:62%;right:7%;width:0.45rem;height:0.06rem;background:var(--strip);border-radius:0.03rem;animation:geoFloat 7.5s ease-in-out 2s infinite;opacity:.5;
+  box-shadow:0.03rem 0.03rem 0 rgba(26,26,26,.18)}
+.geo-shape.g5{bottom:12%;left:8%;width:0.2rem;height:0.2rem;background:var(--mint);border:0.03rem solid var(--black);animation:geoFloat 8.5s ease-in-out 3s infinite;opacity:.55;
+  box-shadow:0.03rem 0.03rem 0 rgba(26,26,26,.2)}
+.geo-shape.g6{bottom:8%;right:8%;width:0.26rem;height:0.26rem;background:var(--coral);border:0.03rem solid var(--black);border-radius:50%;animation:geoFloat 10s ease-in-out 1s infinite;opacity:.5;
+  box-shadow:0.03rem 0.04rem 0 rgba(26,26,26,.2)}
+.geo-shape.g7{top:28%;left:2%;width:0.18rem;height:0.34rem;background:var(--yel);border:0.03rem solid var(--black);border-radius:0.08rem;animation:geoFloat 9.5s ease-in-out .5s infinite;opacity:.45;
+  box-shadow:0.04rem 0.03rem 0 rgba(26,26,26,.18)}
+.geo-shape.g8{top:32%;right:3%;width:0.28rem;height:0.28rem;background:transparent;border:0.04rem solid var(--pink);border-radius:50%;animation:geoFloat 8.8s ease-in-out 2.5s infinite;opacity:.45;
+  filter:drop-shadow(0.03rem 0.03rem 0 rgba(26,26,26,.22))}
+.geo-shape.g9{bottom:28%;left:5%;width:0;height:0;border-left:0.1rem solid transparent;border-right:0.1rem solid transparent;border-bottom:0.18rem solid var(--coral);filter:drop-shadow(0.03rem 0.03rem 0 rgba(26,26,26,.22));animation:geoFloat 11s ease-in-out 4s infinite;opacity:.4}
+.geo-shape.g10{bottom:22%;right:5%;width:0.22rem;height:0.04rem;background:var(--blue);border-radius:0.02rem;animation:geoFloat 8s ease-in-out 1.8s infinite;opacity:.45;
+  box-shadow:0.03rem 0.03rem 0 rgba(26,26,26,.18)}
+@keyframes geoFloat{0%,100%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(0.08rem,-0.1rem) rotate(5deg)}50%{transform:translate(-0.05rem,-0.03rem) rotate(-3deg)}75%{transform:translate(0.05rem,0.08rem) rotate(2deg)}}
+
+/* ===== CUSTOM CURSOR (desktop only) ===== */
+#customCursor{position:fixed;pointer-events:none;z-index:99999;opacity:0;transition:opacity .2s}
+#customCursor .cursor-core{width:0.16rem;height:0.16rem;background:var(--pink);border-radius:50%;transform:translate(-50%,-50%);transition:width .25s var(--spring-ease),height .25s var(--spring-ease),background .25s}
+#customCursor .cursor-ring{width:0.36rem;height:0.36rem;border:0.02rem solid var(--pink);border-radius:50%;transform:translate(-50%,-50%);position:absolute;top:0;left:0;transition:width .35s var(--spring-ease),height .35s var(--spring-ease),border-color .25s}
+#customCursor.pointer .cursor-core{width:0.12rem;height:0.12rem;background:var(--blue)}
+#customCursor.pointer .cursor-ring{width:0.5rem;height:0.5rem;border-color:var(--blue)}
+#customCursor.active .cursor-core{width:0.22rem;height:0.22rem;background:var(--coral)}
+#customCursor.active .cursor-ring{width:0.18rem;height:0.18rem;border-color:var(--coral);opacity:0.5}
+body.touch-device #customCursor{display:none}
+
+/* ===== LOADING ===== */
+#loading{position:fixed;inset:0;z-index:9999;background:var(--white);
+  background-image:radial-gradient(circle at 10% 20%,rgba(255,107,138,.12) 0,transparent 30%),radial-gradient(circle at 85% 40%,rgba(75,156,211,.12) 0,transparent 30%),radial-gradient(circle at 30% 75%,rgba(255,217,61,.12) 0,transparent 30%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s}
+#loading .icon-wrap{position:relative}
+#loading .toast-icon{width:0.9rem;height:0.9rem;background:var(--yel);border:0.04rem solid var(--black);display:flex;align-items:center;justify-content:center;font-size:0.44rem;animation:loadBounce .5s ease-in-out infinite alternate}
+@keyframes loadBounce{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-0.18rem) rotate(2deg)}}
+#loading .squiggle{position:absolute;bottom:-0.14rem;left:-0.1rem;right:-0.1rem;height:0.08rem;background:var(--strip);border-radius:0.04rem}
+#loading p{color:var(--black);margin-top:0.28rem;font-size:0.14rem;font-weight:700;letter-spacing:0.03rem;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+#loading.hide{opacity:0;pointer-events:none}
+
+/* ===== FLASH ===== */
+#flash{position:fixed;inset:0;z-index:8888;background:var(--yel);opacity:0;pointer-events:none;transition:opacity .12s}
+#flash.fire{opacity:.8;transition:opacity 0s}
+
+/* ===== APP ===== */
+#app{width:100%;height:100%;position:relative;overflow:hidden}
+
+/* ===== SCENE MANAGER (spring-damped) ===== */
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .6s cubic-bezier(0.34,1.56,0.64,1),opacity .45s;will-change:transform,opacity}
+.scene.inactive{pointer-events:none}
+.scene.hidden-below{transform:translateY(100%);opacity:0}
+.scene.hidden-above{transform:translateY(-100%);opacity:0}
+
+/* ============================================================
+   SCENE 1 · 孟菲斯闪屏 — 装饰缩小靠边, 避免遮挡
+   ============================================================ */
+#scene1{background:var(--white);
+  background-image:radial-gradient(circle at 15% 15%,rgba(255,107,138,.10) 0,transparent 35%),radial-gradient(circle at 80% 25%,rgba(75,156,211,.10) 0,transparent 35%),radial-gradient(circle at 50% 65%,rgba(255,217,61,.10) 0,transparent 30%),radial-gradient(circle at 20% 80%,rgba(126,200,160,.10) 0,transparent 25%);
+  overflow:hidden}
+
+.scene1-deco{position:absolute;pointer-events:none}
+.scene1-deco.c1{top:5%;left:4%;width:0.32rem;height:0.32rem;background:var(--pink);border:0.02rem solid var(--black);border-radius:50%;animation:memFloat 5s ease-in-out infinite;opacity:.7}
+.scene1-deco.c2{top:8%;right:6%;width:0.22rem;height:0.22rem;background:var(--blue);border:0.02rem solid var(--black);border-radius:50%;animation:memFloat 6s ease-in-out .8s infinite;opacity:.65}
+.scene1-deco.t1{top:72%;left:8%;width:0;height:0;border-left:0.14rem solid transparent;border-right:0.14rem solid transparent;border-bottom:0.24rem solid var(--yel);filter:drop-shadow(0.01rem 0.01rem 0 var(--black));animation:memFloat 5.5s ease-in-out 1.5s infinite;opacity:.6}
+.scene1-deco.s1{top:78%;right:5%;width:0.5rem;height:0.04rem;background:var(--strip);border-radius:0.02rem;animation:memFloat 6.5s ease-in-out .5s infinite;opacity:.5}
+.scene1-deco.dotgrid{top:62%;left:50%;transform:translateX(-50%);width:1rem;height:1rem;background-image:var(--dots);background-size:0.16rem 0.16rem;opacity:.1;animation:memFloat 7s ease-in-out 2s infinite}
+@keyframes memFloat{0%,100%{transform:translateY(0) rotate(0)}33%{transform:translateY(-0.08rem) rotate(2deg)}66%{transform:translateY(0.04rem) rotate(-1deg)}}
+
+.scene1-brand{text-align:center;position:relative;z-index:2}
+.scene1-logo-wrap{position:relative;display:inline-block;margin-bottom:0.14rem}
+.scene1-logo{width:1.4rem;height:1.4rem;background:rgba(255,217,61,0.8);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:0.05rem solid var(--black);border-radius:0.16rem;display:flex;align-items:center;justify-content:center;font-size:0.68rem;animation:logoPop .7s cubic-bezier(0.175,0.885,0.32,1.275);position:relative;z-index:1;box-shadow:var(--glass-shadow)}
+@keyframes logoPop{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.scene1-logo-underline{position:absolute;bottom:-0.1rem;left:10%;right:10%;height:0.06rem;background:var(--strip);border-radius:0.03rem;animation:fadeInUp .5s .4s both}
+
+.slogan-beat{display:flex;flex-wrap:wrap;justify-content:center;gap:0.06rem;margin-bottom:0.04rem;position:relative;z-index:2}
+.slogan-beat .beat{font-weight:900;animation:beatDrop .45s cubic-bezier(0.175,0.885,0.32,1.275) both}
+.slogan-beat .beat:nth-child(1){font-size:0.34rem;color:var(--pink);animation-delay:.1s}
+.slogan-beat .beat:nth-child(2){font-size:0.38rem;color:var(--blue);animation-delay:.2s}
+.slogan-beat .beat:nth-child(3){font-size:0.32rem;color:var(--coral);animation-delay:.35s}
+.slogan-beat .beat:nth-child(4){font-size:0.42rem;color:var(--black);animation-delay:.48s}
+@keyframes beatDrop{0%{opacity:0;transform:translateY(-0.5rem) scale(.2) rotate(-10deg)}60%{transform:translateY(0.04rem) scale(1.06) rotate(1deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+
+.scene1-sub{margin-top:0.04rem;font-size:0.15rem;font-weight:700;color:rgba(26,26,26,.45);letter-spacing:0.05rem;animation:fadeInUp .5s .6s both;z-index:2;position:relative}
+.scene1-sub span{color:var(--pink)}
+.scene1-badge{display:inline-block;margin-top:0.2rem;padding:0.08rem 0.22rem;font-size:0.13rem;font-weight:900;color:var(--black);letter-spacing:0.03rem;border:0.03rem solid var(--black);background:rgba(255,217,61,0.7);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-radius:0.08rem;animation:fadeInUp .5s .7s both;z-index:2;position:relative;box-shadow:var(--glass-shadow)}
+
+.scene1-cta-wrapper{position:relative;z-index:2;margin-top:0.48rem;animation:fadeInUp .5s .8s both}
+.scene1-cta{width:2.3rem;height:0.54rem;border:0.04rem solid var(--black);background:rgba(255,107,138,0.85);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);color:var(--white);font-size:0.18rem;font-weight:900;letter-spacing:0.05rem;cursor:pointer;position:relative;border-radius:0.12rem;transition:transform .3s var(--spring-ease);box-shadow:var(--glass-shadow)}
+.scene1-cta:hover{transform:scale(1.04)}
+.scene1-cta:active{transform:scale(.93)}
+.scene1-cta-shadow{position:absolute;inset:0;top:0.06rem;left:0.06rem;background:var(--black);z-index:-1;border-radius:0.12rem;transition:transform .15s}
+
+.ticker{position:absolute;bottom:calc(0.24rem + var(--safe-b));left:0;width:100%;overflow:hidden;white-space:nowrap;pointer-events:none;z-index:1}
+.ticker-inner{display:inline-block;animation:tScroll 14s linear infinite;font-size:0.12rem;font-weight:700;color:rgba(26,26,26,.25);letter-spacing:0.03rem}
+@keyframes tScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ============================================================
+   SCENE 2 · 透明工厂 — 弹幕锁定顶部
+   ============================================================ */
+#scene2{background:var(--white);
+  background-image:radial-gradient(circle at 10% 30%,rgba(75,156,211,.08) 0,transparent 40%),radial-gradient(circle at 75% 60%,rgba(126,200,160,.08) 0,transparent 30%);
+  overflow:hidden}
+
+/* Barrage strip */
+.barrage-strip{position:absolute;top:0;left:0;right:0;height:0.8rem;z-index:10;overflow:hidden;
+  background:rgba(255,255,255,0.55);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  border-bottom:0.01rem solid rgba(255,255,255,0.5);
+  display:flex;align-items:center}
+.barrage-track{display:flex;white-space:nowrap;animation:bScroll 35s linear infinite}
+.barrage-tag{display:inline-block;font-size:0.22rem;font-weight:700;letter-spacing:0.01rem;padding:0.06rem 0.18rem;margin:0 0.1rem;border-radius:0.14rem;white-space:nowrap;flex-shrink:0;
+  backdrop-filter:blur(0.06rem);-webkit-backdrop-filter:blur(0.06rem)}
+.barrage-tag.pink{background:rgba(255,107,138,.18);color:var(--pink)}
+.barrage-tag.blue{background:rgba(75,156,211,.18);color:var(--blue)}
+.barrage-tag.yel{background:rgba(255,217,61,.3);color:var(--coral)}
+@keyframes bScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* Factory content */
+.factory-content{position:absolute;top:0.8rem;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+.factory-slides-wrap{width:100%;flex:1;position:relative;overflow:hidden}
+.factory-slides{display:flex;width:300%;height:100%;transition:transform .55s cubic-bezier(0.34,1.56,0.64,1)}
+.factory-slide{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0.4rem 0.3rem;position:relative}
+
+/* Glass card border — fixed inset, won't overlap text */
+.factory-slide::before{content:'';position:absolute;inset:0.16rem;border:0.02rem solid var(--glass-border);border-radius:0.2rem;pointer-events:none;z-index:0;
+  background:var(--glass-bg-light);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-shadow)}
+
+.factory-icon{font-size:0.76rem;margin-bottom:0.14rem;position:relative;z-index:1;filter:drop-shadow(0.03rem 0.03rem 0 rgba(26,26,26,.15))}
+.factory-title{font-size:0.4rem;font-weight:900;color:var(--black);letter-spacing:0.04rem;margin-bottom:0.1rem;position:relative;z-index:1}
+.factory-desc{font-size:0.16rem;color:rgba(26,26,26,.5);text-align:center;line-height:2.2;letter-spacing:0.02rem;position:relative;z-index:1;max-width:2.6rem}
+.factory-highlight{font-size:0.14rem;font-weight:900;color:var(--pink);letter-spacing:0.03rem;padding:0.1rem 0.22rem;margin-top:0.18rem;position:relative;z-index:1;
+  border:0.02rem solid rgba(255,255,255,0.5);border-radius:0.08rem;
+  background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur)}
+
+/* Stamp — moved to corner, smaller, won't overlap */
+.factory-stamp{position:absolute;font-weight:900;letter-spacing:0.02rem;pointer-events:none;z-index:1;opacity:.12;font-size:0.16rem;color:var(--black);transform:rotate(-8deg)}
+.factory-stamp:nth-child(5){top:4%;left:0.22rem}
+.factory-stamp:nth-child(6){bottom:8%;right:0.22rem;transform:rotate(6deg)}
+
+.factory-dots{position:absolute;bottom:calc(0.9rem + var(--safe-b));left:50%;transform:translateX(-50%);display:flex;gap:0.16rem;z-index:5}
+.factory-dot{width:0.12rem;height:0.12rem;border-radius:50%;border:0.02rem solid rgba(26,26,26,.25);transition:.3s var(--spring-ease);cursor:pointer}
+.factory-dot.active{background:var(--pink);border-color:var(--pink);transform:scale(1.3)}
+.factory-swipe-hint{position:absolute;bottom:calc(0.6rem + var(--safe-b));left:50%;transform:translateX(-50%);color:rgba(26,26,26,.3);font-size:0.12rem;font-weight:700;letter-spacing:0.03rem;animation:pulse 2.5s infinite}
+
+.factory-enter-btn{position:absolute;bottom:calc(0.22rem + var(--safe-b));right:0.22rem;padding:0.14rem 0.3rem;border:0.03rem solid var(--black);background:rgba(255,217,61,0.8);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);color:var(--black);font-size:0.16rem;font-weight:900;letter-spacing:0.04rem;z-index:5;opacity:0;transition:opacity .4s,transform .3s var(--spring-ease);cursor:pointer;border-radius:0.1rem;box-shadow:var(--glass-shadow)}
+.factory-enter-btn.show{opacity:1}
+.factory-enter-btn:hover{transform:scale(1.05)}
+.factory-enter-btn:active{background:var(--black);color:var(--white)}
+
+/* ============================================================
+   SCENE 3 · 吐司 DIY 工坊
+   ============================================================ */
+#scene3{background:var(--white);
+  background-image:radial-gradient(circle at 20% 10%,rgba(255,107,138,.07) 0,transparent 35%),radial-gradient(circle at 70% 80%,rgba(255,217,61,.08) 0,transparent 35%);
+  overflow:hidden}
+
+.diy-header{position:absolute;top:calc(0.14rem + var(--safe-t));left:0;right:0;display:flex;justify-content:space-between;padding:0 0.22rem;z-index:5}
+.diy-step-indicator{font-size:0.14rem;font-weight:900;color:rgba(26,26,26,.35);letter-spacing:0.02rem;
+  background:var(--glass-bg-light);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  padding:0.06rem 0.14rem;border-radius:0.1rem;border:0.01rem solid var(--glass-border)}
+.diy-step-indicator span{color:var(--pink)}
+
+.diy-canvas-area{position:absolute;top:calc(0.7rem + var(--safe-t));left:0;right:0;bottom:0;z-index:2}
+
+/* Step panels — glass */
+.diy-step-panel{position:absolute;bottom:calc(0.2rem + var(--safe-b));left:0.22rem;right:0.22rem;z-index:4;
+  background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  border:0.02rem solid var(--glass-border);border-radius:0.2rem;padding:0.2rem 0.16rem 0.18rem;
+  box-shadow:var(--glass-shadow);
+  transition:transform .45s cubic-bezier(0.34,1.56,0.64,1),opacity .35s}
+.diy-step-panel.hidden{transform:translateY(0.5rem) scale(0.95);opacity:0;pointer-events:none}
+.diy-step-title{font-size:0.18rem;font-weight:900;color:var(--black);letter-spacing:0.04rem;text-align:center;margin-bottom:0.18rem}
+
+.diy-cards{display:flex;gap:0.14rem;justify-content:center}
+/* Glass cards with expansion spring */
+.diy-card{flex:1;max-width:1.1rem;padding:0.2rem 0.1rem;border:0.02rem solid var(--glass-border);border-radius:0.16rem;text-align:center;cursor:pointer;
+  background:var(--glass-bg-light);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-shadow);
+  transition:transform .4s cubic-bezier(0.34,1.56,0.64,1),border-color .3s,background .3s,box-shadow .3s;
+  position:relative;will-change:transform}
+.diy-card:hover{transform:translateY(-0.04rem) scale(1.04);box-shadow:0 0.12rem 0.4rem rgba(0,0,0,0.1)}
+.diy-card:active{transform:scale(.95)}
+.diy-card.expanded{transform:scale(1.06);border-color:var(--pink);box-shadow:0 0.14rem 0.48rem rgba(255,107,138,0.18);z-index:10}
+.diy-card .card-emoji{font-size:0.4rem;display:block;margin-bottom:0.08rem;transition:transform .4s var(--spring-ease)}
+.diy-card.expanded .card-emoji{transform:scale(1.2)}
+.diy-card .card-label{font-size:0.14rem;font-weight:900;color:var(--black);letter-spacing:0.02rem}
+.diy-card.selected{border-color:var(--pink);background:rgba(255,107,138,.1)}
+.diy-card.selected::after{content:'✓';position:absolute;top:-0.1rem;right:-0.1rem;width:0.26rem;height:0.26rem;background:var(--pink);color:#fff;border:0.02rem solid var(--black);border-radius:50%;font-size:0.14rem;font-weight:900;display:flex;align-items:center;justify-content:center;animation:popIn .35s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+
+.diy-toppings{display:grid;grid-template-columns:repeat(3,1fr);gap:0.12rem}
+.diy-topping{padding:0.18rem 0.1rem;border:0.02rem solid var(--glass-border);border-radius:0.14rem;text-align:center;cursor:pointer;
+  background:var(--glass-bg-light);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-shadow);
+  transition:transform .35s cubic-bezier(0.34,1.56,0.64,1),background .25s,border-color .25s}
+.diy-topping:hover{transform:translateY(-0.03rem) scale(1.03)}
+.diy-topping:active{transform:scale(.93)}
+.diy-topping .top-emoji{font-size:0.34rem;display:block;margin-bottom:0.06rem;transition:transform .35s var(--spring-ease)}
+.diy-topping:hover .top-emoji{transform:scale(1.15)}
+.diy-topping .top-label{font-size:0.13rem;font-weight:700;color:var(--black);letter-spacing:0.01rem}
+.diy-topping.selected{background:rgba(126,200,160,.15);border-color:var(--mint);box-shadow:0 0.08rem 0.24rem rgba(126,200,160,0.2)}
+
+/* Glass action buttons */
+.diy-action{display:block;width:100%;margin-top:0.14rem;padding:0.18rem;border:0.03rem solid var(--black);font-size:0.18rem;font-weight:900;letter-spacing:0.04rem;cursor:pointer;text-align:center;
+  border-radius:0.12rem;transition:transform .35s cubic-bezier(0.34,1.56,0.64,1),box-shadow .3s}
+.diy-action:hover{transform:scale(1.03)}
+.diy-action:active{transform:scale(.95)}
+.diy-action.go{background:rgba(255,107,138,0.85);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);color:#fff;box-shadow:0 0.06rem 0.2rem rgba(255,107,138,0.3)}
+.diy-action.bake{background:rgba(255,217,61,0.85);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);color:var(--black);box-shadow:0 0.06rem 0.2rem rgba(255,217,61,0.3)}
+.diy-action.done{background:rgba(75,156,211,0.85);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);color:#fff;box-shadow:0 0.06rem 0.2rem rgba(75,156,211,0.3)}
+
+/* Toast preview — with glass background */
+.toast-preview{position:absolute;top:8%;left:50%;transform:translateX(-50%);text-align:center;z-index:3;transition:all .5s var(--spring-ease);
+  background:var(--glass-bg-light);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  padding:0.14rem 0.24rem;border-radius:0.2rem;border:0.01rem solid var(--glass-border)}
+.toast-preview .toast-emoji{font-size:1.1rem;display:block;margin-bottom:0.08rem;transition:transform .5s var(--spring-ease)}
+.toast-preview .toast-label{font-size:0.15rem;font-weight:700;color:rgba(26,26,26,.4);letter-spacing:0.02rem}
+
+.baking-overlay{position:absolute;inset:0;background:rgba(255,250,245,0.85);backdrop-filter:blur(0.08rem);-webkit-backdrop-filter:blur(0.08rem);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;opacity:0;pointer-events:none;transition:opacity .5s}
+.baking-overlay.active{opacity:1;pointer-events:auto}
+.baking-oven{font-size:1.2rem;animation:bakeBounce .6s ease-in-out infinite alternate}
+@keyframes bakeBounce{from{transform:scale(1)}to{transform:scale(1.08)}}
+.baking-timer{font-size:0.5rem;font-weight:900;color:var(--black);margin-top:0.2rem;letter-spacing:0.06rem}
+.baking-text{font-size:0.16rem;color:rgba(26,26,26,.45);letter-spacing:0.04rem;margin-top:0.1rem}
+
+.score-reveal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;opacity:0;pointer-events:none;transition:opacity .5s}
+.score-reveal.active{opacity:1;pointer-events:auto}
+.score-reveal .score-big{font-size:0.8rem;font-weight:900;color:var(--black);letter-spacing:0.02rem;animation:scoreJump .6s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes scoreJump{from{transform:scale(0);opacity:0}60%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+.score-reveal .score-label{font-size:0.2rem;font-weight:900;color:var(--pink);letter-spacing:0.04rem;margin-top:0.08rem}
+.score-reveal .score-btn{margin-top:0.3rem;padding:0.18rem 0.5rem;border:0.04rem solid var(--black);border-radius:0.14rem;
+  background:rgba(255,217,61,0.85);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  font-size:0.18rem;font-weight:900;letter-spacing:0.04rem;cursor:pointer;transition:transform .35s var(--spring-ease);box-shadow:var(--glass-shadow)}
+.score-reveal .score-btn:hover{transform:scale(1.05)}
+.score-reveal .score-btn:active{transform:scale(.93)}
+
+/* ============================================================
+   SCENE 4 · 结果页
+   ============================================================ */
+#scene4{background:var(--white);
+  background-image:radial-gradient(circle at 10% 10%,rgba(255,107,138,.10) 0,transparent 30%),radial-gradient(circle at 85% 30%,rgba(75,156,211,.10) 0,transparent 30%),radial-gradient(circle at 50% 70%,rgba(255,217,61,.10) 0,transparent 25%),radial-gradient(circle at 20% 85%,rgba(126,200,160,.08) 0,transparent 25%);
+  overflow:hidden}
+
+.scene4-deco{position:absolute;pointer-events:none}
+.scene4-deco.d1{top:4%;left:6%;width:0.3rem;height:0.3rem;background:var(--pink);border:0.02rem solid var(--black);border-radius:50%;animation:memFloat 5s ease-in-out infinite;opacity:.55}
+.scene4-deco.d2{top:6%;right:8%;width:0;height:0;border-left:0.12rem solid transparent;border-right:0.12rem solid transparent;border-bottom:0.22rem solid var(--yel);filter:drop-shadow(0.01rem 0.01rem 0 var(--black));animation:memFloat 6s ease-in-out .8s infinite;opacity:.5}
+.scene4-deco.d3{bottom:10%;left:5%;width:0.4rem;height:0.04rem;background:var(--strip);border-radius:0.02rem;animation:memFloat 5.5s ease-in-out 1.5s infinite;opacity:.4}
+.scene4-deco.d4{bottom:8%;right:5%;width:0.2rem;height:0.2rem;background:var(--mint);border:0.02rem solid var(--black);animation:memFloat 6.5s ease-in-out 1s infinite;opacity:.5}
+
+/* Glass result card */
+.result-card{width:88%;max-width:3.5rem;
+  background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  border:0.02rem solid var(--glass-border);border-radius:0.24rem;padding:0.28rem 0.2rem 0.22rem;text-align:center;
+  position:relative;z-index:2;
+  box-shadow:0.08rem 0.08rem 0 rgba(26,26,26,.12), 0 0.1rem 0.4rem rgba(0,0,0,0.08), 0 0.04rem 0.12rem rgba(0,0,0,0.04)}
+.result-rank{font-size:0.6rem;margin-bottom:0}
+.result-title{font-size:0.36rem;font-weight:900;color:var(--black);letter-spacing:0.04rem;margin-bottom:0.02rem}
+.result-subtitle{font-size:0.14rem;font-weight:700;color:rgba(26,26,26,.4);letter-spacing:0.03rem;margin-bottom:0.14rem}
+.result-score{font-size:0.54rem;font-weight:900;color:var(--pink);letter-spacing:0.02rem}
+.result-score-label{font-size:0.13rem;font-weight:700;color:rgba(26,26,26,.35);letter-spacing:0.04rem;margin-bottom:0.14rem}
+
+#posterCanvas{width:100%;height:auto;margin:0.12rem 0;display:block;border-radius:0.12rem}
+
+.result-actions{display:flex;gap:0.14rem;margin-top:0.1rem}
+.result-btn{flex:1;height:0.54rem;border:0.03rem solid var(--black);font-size:0.16rem;font-weight:900;letter-spacing:0.03rem;cursor:pointer;
+  border-radius:0.12rem;transition:transform .35s cubic-bezier(0.34,1.56,0.64,1),box-shadow .3s;position:relative}
+.result-btn:hover{transform:scale(1.04) translateY(-0.02rem)}
+.result-btn:active{transform:scale(.94)}
+.result-btn.primary{background:rgba(255,107,138,0.85);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);color:#fff;flex:1.4;
+  box-shadow:0 0.06rem 0.2rem rgba(255,107,138,0.3)}
+.result-btn.secondary{background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);color:var(--black)}
+
+/* ============================================================
+   SCENE 5 · 优惠券
+   ============================================================ */
+#scene5{background:var(--white);
+  background-image:radial-gradient(circle at 15% 20%,rgba(255,107,138,.12) 0,transparent 35%),radial-gradient(circle at 80% 30%,rgba(255,217,61,.12) 0,transparent 30%),radial-gradient(circle at 40% 75%,rgba(75,156,211,.08) 0,transparent 25%),var(--dots);
+  background-size:100% 100%,100% 100%,100% 100%,0.18rem 0.18rem;
+  overflow:hidden}
+
+/* Glass coupon card */
+.coupon-card{width:88%;max-width:3.5rem;
+  background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  border:0.02rem solid var(--glass-border);border-radius:0.24rem;padding:0.28rem 0.2rem 0.22rem;text-align:center;
+  position:relative;z-index:2;
+  box-shadow:0.08rem 0.08rem 0 rgba(26,26,26,.12), 0 0.1rem 0.4rem rgba(0,0,0,0.08), 0 0.04rem 0.12rem rgba(0,0,0,0.04)}
+.coupon-card::before{content:'';position:absolute;top:-0.01rem;left:-0.01rem;right:-0.01rem;height:0;border-top:0.03rem dashed var(--black);opacity:.3}
+.coupon-card::after{content:'';position:absolute;bottom:-0.01rem;right:-0.01rem;width:0.28rem;height:0.28rem;background:rgba(255,217,61,0.7);border-left:0.03rem solid var(--black);border-top:0.03rem solid var(--black);border-radius:0 0.24rem 0 0}
+
+.coupon-badge{display:inline-block;background:rgba(255,217,61,0.8);backdrop-filter:blur(0.06rem);-webkit-backdrop-filter:blur(0.06rem);color:var(--black);padding:0.1rem 0.24rem;font-size:0.14rem;font-weight:900;letter-spacing:0.04rem;border:0.03rem solid var(--black);margin-bottom:0.18rem;border-radius:0.08rem}
+
+.coupon-value{font-size:0.8rem;font-weight:900;line-height:1;margin-bottom:0.02rem;color:var(--pink);letter-spacing:-0.02rem;text-shadow:0.03rem 0.03rem 0 rgba(26,26,26,.08)}
+.coupon-value small{font-size:0.28rem;vertical-align:super}
+
+.coupon-condition{font-size:0.14rem;font-weight:700;color:rgba(26,26,26,.45);letter-spacing:0.02rem;margin-bottom:0.14rem}
+
+.coupon-code-wrap{display:inline-block;background:var(--black);padding:0.03rem;margin-bottom:0.12rem;border-radius:0.06rem}
+.coupon-code{display:block;background:var(--black);color:var(--yel);padding:0.1rem 0.28rem;font-size:0.22rem;font-weight:900;letter-spacing:0.1rem;font-family:"Courier New",monospace;border:0.02rem dashed rgba(255,217,61,.4);border-radius:0.04rem}
+
+.coupon-expire{font-size:0.12rem;font-weight:700;color:rgba(26,26,26,.3);letter-spacing:0.02rem;margin-bottom:0.2rem}
+
+.coupon-actions{display:flex;gap:0.12rem;flex-wrap:wrap}
+.coupon-btn{flex:1;min-width:1.3rem;height:0.54rem;border:0.03rem solid var(--black);font-size:0.14rem;font-weight:900;letter-spacing:0.03rem;cursor:pointer;
+  border-radius:0.12rem;transition:transform .35s cubic-bezier(0.34,1.56,0.64,1),box-shadow .3s}
+.coupon-btn:hover{transform:scale(1.04) translateY(-0.02rem)}
+.coupon-btn:active{transform:scale(.94)}
+.coupon-btn.primary{background:rgba(255,107,138,0.85);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);color:#fff;
+  box-shadow:0 0.06rem 0.2rem rgba(255,107,138,0.3)}
+.coupon-btn.secondary{background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);color:var(--black)}
+.coupon-btn.full{flex-basis:100%;min-width:unset}
+
+.coupon-count{margin-top:0.22rem;font-size:0.13rem;font-weight:700;color:rgba(26,26,26,.35);letter-spacing:0.02rem;position:relative;z-index:2}
+.coupon-count strong{color:var(--pink);font-size:0.15rem}
+
+.coupon-restart{background:none;border:none;color:rgba(26,26,26,.3);font-size:0.14rem;font-weight:700;margin-top:0.28rem;letter-spacing:0.04rem;cursor:pointer;transition:color .3s;position:relative;z-index:2}
+.coupon-restart:hover{color:var(--black)}
+
+/* ===== TOAST ===== */
+#toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:rgba(26,26,26,0.85);backdrop-filter:blur(0.1rem);-webkit-backdrop-filter:blur(0.1rem);
+  color:var(--white);padding:0.14rem 0.26rem;font-size:0.14rem;font-weight:700;letter-spacing:0.03rem;
+  z-index:9999;pointer-events:none;opacity:0;transition:opacity .25s;border-radius:0.08rem;
+  border:0.01rem solid rgba(255,255,255,0.2)}
+#toast.show{opacity:1}
+
+/* ===== SHARE OVERLAY ===== */
+.share-overlay{position:fixed;inset:0;background:rgba(26,26,26,.9);z-index:9998;display:flex;align-items:flex-start;justify-content:flex-end;opacity:0;pointer-events:none;transition:opacity .3s}
+.share-overlay.show{opacity:1;pointer-events:auto}
+.share-overlay .arrow{margin:0.24rem 0.34rem 0 0;color:var(--white);font-size:0.16rem;text-align:right;letter-spacing:0.02rem;font-weight:700}
+.share-overlay .arrow::before{content:'\2197';display:block;font-size:0.48rem;margin-bottom:0.04rem}
+
+/* ===== FADE IN UP ===== */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(0.2rem)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== MUSIC TOGGLE BUTTON ===== */
+#musicToggle{position:fixed;top:calc(0.14rem + var(--safe-t));right:0.16rem;z-index:9990;
+  width:0.44rem;height:0.44rem;border:0.02rem solid var(--glass-border);border-radius:50%;
+  background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  font-size:0.2rem;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:var(--glass-shadow);transition:transform .3s var(--spring-ease),box-shadow .3s}
+#musicToggle:active{transform:scale(.9)}
+#musicToggle.playing{animation:musicPulse 2s ease-in-out infinite;border-color:var(--pink)}
+#musicToggle.playing .visualizer{display:flex}
+#musicToggle .visualizer{display:none;position:absolute;bottom:-0.06rem;left:50%;transform:translateX(-50%);gap:0.03rem}
+#musicToggle .visualizer span{display:block;width:0.03rem;background:var(--pink);border-radius:0.02rem;animation:vizBar .5s ease-in-out infinite alternate}
+#musicToggle .visualizer span:nth-child(1){height:0.08rem;animation-delay:0s}
+#musicToggle .visualizer span:nth-child(2){height:0.14rem;animation-delay:.15s}
+#musicToggle .visualizer span:nth-child(3){height:0.1rem;animation-delay:.3s}
+@keyframes vizBar{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+@keyframes musicPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,138,.3)}50%{box-shadow:0 0 0.12rem 0.06rem rgba(255,107,138,.12)}}
+
+/* ===== SPRING BOUNCE KEYFRAMES ===== */
+@keyframes springBounce{0%{transform:scale(1)}20%{transform:scale(1.12)}40%{transform:scale(0.94)}60%{transform:scale(1.04)}80%{transform:scale(0.98)}100%{transform:scale(1)}}
+.spring-bounce{animation:springBounce .6s cubic-bezier(0.34,1.56,0.64,1)}
+</style>
+</head>
+<body>
+
+<!-- Background orbs for glassmorphism depth -->
+<div class="bg-orb o1"></div><div class="bg-orb o2"></div><div class="bg-orb o3"></div><div class="bg-orb o4"></div>
+
+<!-- Geometric Memphis decorations -->
+<div class="geo-shape g1"></div><div class="geo-shape g2"></div><div class="geo-shape g3"></div><div class="geo-shape g4"></div><div class="geo-shape g5"></div><div class="geo-shape g6"></div><div class="geo-shape g7"></div><div class="geo-shape g8"></div><div class="geo-shape g9"></div><div class="geo-shape g10"></div>
+
+<!-- Custom cursor (desktop only) -->
+<div id="customCursor"><div class="cursor-ring"></div><div class="cursor-core"></div></div>
+
+<div id="loading"><div class="icon-wrap"><div class="toast-icon">🍞</div><div class="squiggle"></div></div><p>豪士 DIY 工坊 · 加载中</p></div>
+<div id="flash"></div>
+<div class="share-overlay" id="shareOverlay" onclick="this.classList.remove('show')"><div class="arrow">点击右上角<br>分享给朋友</div></div>
+<div id="toast"></div>
+<button id="musicToggle" title="音乐">🔇<div class="visualizer"><span></span><span></span><span></span></div></button>
+
+<div id="app">
+
+  <!-- SCENE 1 -->
+  <div class="scene" id="scene1">
+    <div class="scene1-deco c1"></div><div class="scene1-deco c2"></div><div class="scene1-deco t1"></div><div class="scene1-deco s1"></div><div class="scene1-deco dotgrid"></div>
+    <div class="scene1-brand">
+      <div class="scene1-logo-wrap"><div class="scene1-logo">🍞</div><div class="scene1-logo-underline"></div></div>
+      <div class="slogan-beat"><span class="beat">豪士</span><span class="beat">豪士，</span><span class="beat">好吃</span><span class="beat">好吃！</span></div>
+      <div class="scene1-sub">豪士<span>藜麦吐司</span> · DIY 专属工坊</div>
+      <div class="scene1-badge">真材实料 · 透明可鉴</div>
+    </div>
+    <div class="scene1-cta-wrapper"><button class="scene1-cta" id="btnEnter">开 始 探 索</button><div class="scene1-cta-shadow"></div></div>
+    <div class="ticker"><div class="ticker-inner">● 豪士豪士好吃好吃 ● 透明工厂开放中 ● 进口藜麦 0添加 ● DIY 你的专属吐司 ● 豪士豪士好吃好吃 ● 透明工厂开放中 ● 进口藜麦 0添加 ● DIY 你的专属吐司 &nbsp;</div></div>
+  </div>
+
+  <!-- SCENE 2 -->
+  <div class="scene hidden-below" id="scene2">
+    <div class="barrage-strip"><div class="barrage-track" id="barrageTrack"></div></div>
+    <div class="factory-content">
+      <div class="factory-slides-wrap"><div class="factory-slides" id="factorySlides">
+        <div class="factory-slide"><div class="factory-icon">🔍</div><div class="factory-title">原料筛选间</div><div class="factory-desc">精选玻利维亚进口藜麦<br>颗粒饱满 · 营养密度超高</div><div class="factory-highlight">进口藜麦 · 0添加</div><div class="factory-stamp">豪士豪士，好吃好吃</div></div>
+        <div class="factory-slide"><div class="factory-icon">👨‍🍳</div><div class="factory-title">和面发酵间</div><div class="factory-desc">36层开酥工艺反复折叠<br>天然酵母慢发酵 · 0防腐剂</div><div class="factory-highlight">36层开酥 · 天然发酵</div><div class="factory-stamp">好吃好吃！</div></div>
+        <div class="factory-slide"><div class="factory-icon">🔥</div><div class="factory-title">烘焙出炉间</div><div class="factory-desc">精准控温分段烘焙<br>外酥内软 · 藜麦香气四溢</div><div class="factory-highlight">分段烘焙 · 藜麦飘香</div><div class="factory-stamp">豪士＝好吃</div></div>
+      </div></div>
+      <div class="factory-dots"><div class="factory-dot active" data-dot="0"></div><div class="factory-dot" data-dot="1"></div><div class="factory-dot" data-dot="2"></div></div>
+      <div class="factory-swipe-hint">← 滑动参观透明工厂 →</div>
+      <button class="factory-enter-btn" id="btnStartGame">开 始 DIY</button>
+    </div>
+  </div>
+
+  <!-- SCENE 3 -->
+  <div class="scene hidden-below" id="scene3">
+    <div class="diy-header"><div class="diy-step-indicator">Step <span id="diyStepNum">1</span>/5</div><div class="diy-step-indicator" id="diyStepName">选底料</div></div>
+    <div class="diy-canvas-area" id="diyCanvas">
+      <div class="toast-preview" id="toastPreview"><span class="toast-emoji">🍞</span><span class="toast-label">你的专属藜麦吐司</span></div>
+      <div id="toastIngredients" style="position:absolute;top:22%;left:50%;transform:translateX(-50%);display:flex;gap:0.04rem;flex-wrap:wrap;justify-content:center;width:2rem"></div>
+    </div>
+    <div class="diy-step-panel" id="panelStep1"><div class="diy-step-title">① 选择吐司底料</div><div class="diy-cards"><div class="diy-card selected" data-base="全麦"><span class="card-emoji">🌾</span><span class="card-label">全麦底</span></div><div class="diy-card" data-base="原味"><span class="card-emoji">🍞</span><span class="card-label">原味底</span></div><div class="diy-card" data-base="黑麦"><span class="card-emoji">🟤</span><span class="card-label">黑麦底</span></div></div><button class="diy-action go" id="btnStep1">下一步 →</button></div>
+    <div class="diy-step-panel hidden" id="panelStep2"><div class="diy-step-title">② 均匀铺撒藜麦</div><div style="text-align:center;margin-bottom:0.14rem"><span style="font-size:0.14rem;font-weight:700;color:rgba(26,26,26,.4);letter-spacing:0.01rem">快速点击屏幕撒下藜麦粒</span></div><div style="background:rgba(26,26,26,.04);height:0.12rem;border-radius:0.06rem;position:relative;margin:0 0.12rem 0.18rem"><div id="quinoaProgress" style="height:100%;background:var(--yel);width:0%;border-radius:0.06rem;transition:width .15s"></div></div><div style="text-align:center;font-size:0.36rem;letter-spacing:0.02rem" id="quinoaDots">························</div><button class="diy-action bake hidden" id="btnStep2" style="margin-top:0.16rem">藜麦铺好了 →</button></div>
+    <div class="diy-step-panel hidden" id="panelStep3"><div class="diy-step-title">③ 添加配料（最多 4 种）</div><div class="diy-toppings" id="toppingGrid"><div class="diy-topping" data-topping="安佳黄油"><span class="top-emoji">🧈</span><span class="top-label">安佳黄油</span></div><div class="diy-topping" data-topping="天然蜂蜜"><span class="top-emoji">🍯</span><span class="top-label">天然蜂蜜</span></div><div class="diy-topping" data-topping="坚果碎"><span class="top-emoji">🥜</span><span class="top-label">坚果碎</span></div><div class="diy-topping" data-topping="蔓越莓"><span class="top-emoji">🫐</span><span class="top-label">蔓越莓干</span></div><div class="diy-topping" data-topping="奇亚籽"><span class="top-emoji">🌿</span><span class="top-label">奇亚籽</span></div><div class="diy-topping" data-topping="芝士"><span class="top-emoji">🧀</span><span class="top-label">芝士丁</span></div></div><button class="diy-action go" id="btnStep3">选好了 →</button></div>
+    <div class="diy-step-panel hidden" id="panelStep4"><div class="diy-step-title">④ 准备送入烤箱</div><div style="text-align:center;font-size:0.9rem;margin:0.1rem 0" id="readyToast">🍞</div><button class="diy-action bake" id="btnStep4">🔥 送 入 烤 箱</button></div>
+    <div class="baking-overlay" id="bakingOverlay"><div class="baking-oven">🔥</div><div class="baking-timer" id="bakingCountdown">3</div><div class="baking-text">藜麦吐司正在烘烤中...</div></div>
+    <div class="score-reveal" id="scoreReveal"><div class="score-big" id="scoreValue">85</div><div class="score-label" id="scoreComment">黄金配方！</div><div style="font-size:0.14rem;font-weight:700;color:rgba(26,26,26,.4);letter-spacing:0.03rem;margin-top:0.06rem">豪士豪士，好吃好吃！</div><button class="score-btn" id="btnViewResult">查看我的配方海报 →</button></div>
+  </div>
+
+  <!-- SCENE 4 -->
+  <div class="scene hidden-below" id="scene4">
+    <div class="scene4-deco d1"></div><div class="scene4-deco d2"></div><div class="scene4-deco d3"></div><div class="scene4-deco d4"></div>
+    <div class="result-card"><div class="result-rank" id="resultRank"></div><div class="result-title" id="resultTitle"></div><div class="result-subtitle" id="resultSubtitle"></div><div class="result-score" id="resultScore"></div><div class="result-score-label">配方得分</div><canvas id="posterCanvas" width="750" height="760" style="width:100%;height:auto;margin:0.12rem 0;display:block"></canvas><div class="result-actions"><button class="result-btn primary" id="btnShare">📤 分享好友</button><button class="result-btn secondary" id="btnSavePoster">💾 保存海报</button></div></div>
+  </div>
+
+  <!-- SCENE 5 -->
+  <div class="scene hidden-below" id="scene5">
+    <div class="coupon-card"><div class="coupon-badge">🏭 工厂直供券</div><div class="coupon-value"><small>¥</small><span id="couponValue">5</span></div><div class="coupon-condition">藜麦吐司专属优惠 · 限时领取</div><div class="coupon-code-wrap"><div class="coupon-code" id="couponCode">HS000000</div></div><div class="coupon-expire" id="couponExpire"></div><div class="coupon-actions"><button class="coupon-btn primary" id="btnUseCoupon">🛒 立 即 使 用</button><button class="coupon-btn secondary" id="btnShareCoupon">📤 分享好友</button><button class="coupon-btn full secondary" id="btnCopyCode">📋 复制券码</button></div></div>
+    <div class="coupon-count">🔥 已有 <strong id="certifiedCount">12,837</strong> 位品鉴官认证</div>
+    <button class="coupon-restart" id="btnRestart">再来一次 →</button>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+  let currentScene=1;
+  const scenes={1:$('#scene1'),2:$('#scene2'),3:$('#scene3'),4:$('#scene4'),5:$('#scene5')};
+
+  /* ============================================================
+     WEB AUDIO SFX — 交互音效 (bulletproof, realistic)
+     ============================================================ */
+  const SFX = {
+    ctx: null, gain: null, muted: false, _fireTimer: null, _ready: false,
+    // Safe init — never throws
+    _ensure() {
+      if (this._ready) return true;
+      try {
+        if (!this.ctx) {
+          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+          this.gain = this.ctx.createGain(); this.gain.gain.value = 0.45;
+          this.gain.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === 'suspended') { this.ctx.resume(); }
+        this._ready = true; return true;
+      } catch(e) { return false; }
+    },
+    // Run fn safely — deferred, never blocks main thread
+    _run(fn) {
+      setTimeout(() => { try { if (!this.muted && this._ensure()) fn.call(this); } catch(e) {} }, 0);
+    },
+    // Tone with realistic envelope + noise click component
+    _tone(freq, dur, type, vol) {
+      try {
+        if (!this._ready || this.muted) return;
+        const t = this.ctx.currentTime;
+        const o = this.ctx.createOscillator(), e = this.ctx.createGain();
+        o.type = type; o.frequency.value = freq;
+        e.gain.setValueAtTime(vol, t); e.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.connect(e); e.connect(this.gain); o.start(t); o.stop(t + dur);
+      } catch(e) {}
+    },
+    // Noise with filter — for fire, impacts
+    _noise(dur, vol, lo, hi) {
+      try {
+        if (!this._ready || this.muted) return;
+        const sr = this.ctx.sampleRate, len = Math.max(1, Math.floor(sr * dur));
+        const buf = this.ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        const src = this.ctx.createBufferSource(); src.buffer = buf;
+        const bp = this.ctx.createBiquadFilter(); bp.type = 'bandpass';
+        bp.frequency.value = lo + Math.random() * (hi - lo); bp.Q.value = 0.6;
+        const env = this.ctx.createGain();
+        env.gain.setValueAtTime(vol, this.ctx.currentTime);
+        env.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
+        src.connect(bp); bp.connect(env); env.connect(this.gain);
+        src.start(); src.stop(this.ctx.currentTime + dur);
+      } catch(e) {}
+    },
+
+    // === Realistic SFX (max volume) ===
+    btnClick() { this._run(function(){ this._noise(0.04, 0.15, 600, 3000); this._tone(1600, 0.03, 'sine', 0.14); }); },
+    cardSelect() { this._run(function(){ this._tone(660, 0.06, 'sine', 0.14); this._tone(990, 0.04, 'sine', 0.09); }); },
+    toppingAdd() { this._run(function(){ this._noise(0.03, 0.11, 1000, 4000); this._tone(1320, 0.05, 'sine', 0.13); }); },
+    toppingRemove() { this._run(function(){ this._noise(0.04, 0.09, 200, 800); this._tone(330, 0.05, 'triangle', 0.1); }); },
+    quinoaTap() { this._run(function(){ this._noise(0.02, 0.06, 2000, 6000); }); },
+    quinoaFull() { this._run(function(){ const t=this.ctx.currentTime; [523,659,784].forEach((f,i)=>{ this._tone(f,0.1,'sine',0.14); }); setTimeout(()=>{ [523,659,784].forEach((f,i)=>{ try{this._tone(f,this.ctx.currentTime,0.1,'sine',0.14)}catch(e){} }); }, 180); }); },
+    transition(up) { this._run(function(){ const t=this.ctx.currentTime, n=up?[523,659,784]:[784,659,523]; n.forEach((f,i)=>{ this._tone(f,0.06,'sine',0.1); }); }); },
+    fireCrackle() {
+      try { if (!this._ready || this.muted) return;
+        this._noise(0.06 + Math.random() * 0.08, 0.06 + Math.random() * 0.07, 200, 600);
+        this._noise(0.04 + Math.random() * 0.04, 0.04 + Math.random() * 0.04, 1500, 5000);
+      } catch(e) {}
+    },
+    startFire() {
+      this.stopFire();
+      if (this.muted || !this._ensure()) return;
+      this._fireTimer = setInterval(() => { try { this.fireCrackle(); } catch(e) {} }, 50 + Math.random() * 80);
+    },
+    stopFire() { try { clearInterval(this._fireTimer); this._fireTimer = null; } catch(e) {} },
+    ovenDing() {
+      this.stopFire();
+      this._run(function(){
+        const t = this.ctx.currentTime;
+        [523,1318,1568].forEach((f,i) => { this._tone(f, 0.35, 'triangle', 0.14); });
+        setTimeout(() => { try { [659,1047].forEach((f,i) => { this._tone(f, this.ctx.currentTime + i*0.08, 0.25, 'triangle', 0.12); }); } catch(e) {} }, 200);
+      });
+    },
+    scoreReveal() { this._run(function(){ const t=this.ctx.currentTime; [523,659,784,1047,1319].forEach((f,i)=>{ this._tone(f,0.1,'sine',0.12); }); }); },
+    success() { this._run(function(){ const t=this.ctx.currentTime; [880,1100,1320].forEach((f,i)=>{ this._tone(f,0.08,'triangle',0.14); }); }); },
+    // Toggle mute
+    toggle() { this._ensure(); this.muted = !this.muted; if (this.muted) this.stopFire(); return this.muted; }
+  };
+
+  // Eagerly init AudioContext on first user gesture (required by browsers)
+  document.addEventListener('click', function initAudio() {
+    SFX._ensure();
+  }, { once: true });
+  document.addEventListener('touchstart', function initAudioTouch() {
+    SFX._ensure();
+  }, { once: true });
+
+  // SFX toggle button — won't interfere with other clicks
+  const sfxBtn = $('#musicToggle');
+  sfxBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    SFX._ensure();
+    const muted = SFX.toggle();
+    sfxBtn.textContent = muted ? '🔇' : '🔊';
+    sfxBtn.classList.toggle('playing', !muted);
+  });
+
+  /* ============================================================
+     SPRING PHYSICS ENGINE
+     ============================================================ */
+  class Spring {
+    constructor(value, config={}) {
+      this.value = value;
+      this.target = value;
+      this.velocity = 0;
+      this.stiffness = config.stiffness || 0.08;
+      this.damping = config.damping || 0.45;
+      this.mass = config.mass || 1;
+      this.precision = config.precision || 0.001;
+      this._settled = false;
+    }
+    update(dt = 16) {
+      if (this._settled) return true;
+      const t = dt / 16; // normalize to ~60fps
+      const force = -this.stiffness * (this.value - this.target);
+      const dampForce = -this.damping * this.velocity;
+      const accel = (force + dampForce) / this.mass;
+      this.velocity += accel * t;
+      this.value += this.velocity * t;
+      if (Math.abs(this.value - this.target) < this.precision && Math.abs(this.velocity) < this.precision) {
+        this.value = this.target;
+        this.velocity = 0;
+        this._settled = true;
+        return true;
+      }
+      this._settled = false;
+      return false;
+    }
+    setTarget(v) { this.target = v; this._settled = false; }
+    snap(v) { this.value = v; this.target = v; this.velocity = 0; this._settled = true; }
+  }
+
+  /* ============================================================
+     CUSTOM CURSOR (desktop only, spring-damped follow)
+     ============================================================ */
+  const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  if (isTouchDevice) document.body.classList.add('touch-device');
+
+  const cursor = $('#customCursor');
+  const cursorCore = cursor.querySelector('.cursor-core');
+  const cursorRing = cursor.querySelector('.cursor-ring');
+
+  const cursorX = new Spring(0, { stiffness: 0.06, damping: 0.4, mass: 1.2 });
+  const cursorY = new Spring(0, { stiffness: 0.06, damping: 0.4, mass: 1.2 });
+  const ringX = new Spring(0, { stiffness: 0.03, damping: 0.35, mass: 2 });
+  const ringY = new Spring(0, { stiffness: 0.03, damping: 0.35, mass: 2 });
+
+  function updateCursor() {
+    const settledCore = cursorX.update();
+    const settledCoreY = cursorY.update();
+    ringX.update();
+    ringY.update();
+
+    cursor.style.left = cursorX.value + 'px';
+    cursor.style.top = cursorY.value + 'px';
+    cursorRing.style.left = (ringX.value - cursorX.value) + 'px';
+    cursorRing.style.top = (ringY.value - cursorY.value) + 'px';
+
+    if (settledCore && cursorX._settled && cursorY._settled && ringX._settled && ringY._settled) {
+      // All settled, keep running for a bit then check
+    }
+    if (cursor.style.opacity !== '0') {
+      requestAnimationFrame(updateCursor);
+    }
+  }
+
+  let cursorVisible = false;
+  let cursorRafId = null;
+
+  function showCursor() {
+    if (isTouchDevice) return;
+    if (!cursorVisible) {
+      cursorVisible = true;
+      cursor.style.opacity = '1';
+      updateCursor();
+    }
+  }
+
+  function hideCursor() {
+    cursorVisible = false;
+    cursor.style.opacity = '0';
+  }
+
+  if (!isTouchDevice) {
+    document.addEventListener('mousemove', function(e) {
+      if (!cursorVisible) showCursor();
+      cursorX.setTarget(e.clientX);
+      cursorY.setTarget(e.clientY);
+      ringX.setTarget(e.clientX);
+      ringY.setTarget(e.clientY);
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', function() { hideCursor(); });
+    document.addEventListener('mouseenter', function(e) {
+      cursorX.snap(e.clientX);
+      cursorY.snap(e.clientY);
+      ringX.snap(e.clientX);
+      ringY.snap(e.clientY);
+      showCursor();
+    });
+
+    // Cursor state changes on interactive elements
+    document.addEventListener('mouseover', function(e) {
+      const el = e.target.closest('button, .diy-card, .diy-topping, .factory-dot, .result-btn, .coupon-btn');
+      if (el) {
+        cursor.classList.add('pointer');
+        // Card expansion hint on hover
+        if (el.classList.contains('diy-card') && !el.classList.contains('expanded')) {
+          el.style.transform = 'translateY(-0.04rem) scale(1.04)';
+        }
+      } else {
+        cursor.classList.remove('pointer');
+      }
+    });
+
+    document.addEventListener('mousedown', function() {
+      cursor.classList.add('active');
+    });
+    document.addEventListener('mouseup', function() {
+      cursor.classList.remove('active');
+    });
+
+    // Reset card transforms on mouseout
+    document.addEventListener('mouseout', function(e) {
+      const el = e.target.closest('.diy-card');
+      if (el && !el.classList.contains('expanded')) {
+        el.style.transform = '';
+      }
+    });
+  }
+
+  /* ============================================================
+     SPRING CARD EXPANSION
+     ============================================================ */
+  // Card expansion on click (spring bounce effect)
+  document.addEventListener('click', function(e) {
+    const card = e.target.closest('.diy-card');
+    if (!card) {
+      // Collapse any expanded cards when clicking elsewhere
+      $$('.diy-card.expanded').forEach(c => {
+        c.classList.remove('expanded');
+        c.style.transform = '';
+      });
+      return;
+    }
+    // Toggle expansion
+    const wasExpanded = card.classList.contains('expanded');
+    $$('.diy-card.expanded').forEach(c => {
+      c.classList.remove('expanded');
+      c.style.transform = '';
+    });
+    if (!wasExpanded) {
+      card.classList.add('expanded');
+      // Spring bounce handled by CSS transition
+      setTimeout(() => {
+        if (card.classList.contains('expanded')) {
+          card.style.transform = 'scale(1.06)';
+        }
+      }, 50);
+    }
+  });
+
+  // Close expanded cards on scroll/swipe
+  document.addEventListener('touchstart', function(e) {
+    if (!e.target.closest('.diy-card')) {
+      $$('.diy-card.expanded').forEach(c => {
+        c.classList.remove('expanded');
+        c.style.transform = '';
+      });
+    }
+  }, { passive: true });
+
+  /* ============================================================
+     SCENE MANAGEMENT
+     ============================================================ */
+  function flash(){$('#flash').classList.add('fire');setTimeout(()=>$('#flash').classList.remove('fire'),160)}
+  function switchScene(to){
+    if(to===currentScene)return;SFX.transition(to>currentScene);flash();
+    const fe=scenes[currentScene],te=scenes[to],fwd=to>currentScene;
+    te.classList.remove('hidden-below','hidden-above','inactive');
+    if(fwd){fe.classList.add('hidden-above');fe.classList.add('inactive')}
+    else{fe.classList.add('hidden-below');fe.classList.add('inactive')}
+    currentScene=to;
+    if(to===3)initDIY();if(to===4)renderResult();if(to===5)renderCoupon();if(to===1)resetAll();
+  }
+
+  window.addEventListener('load',()=>setTimeout(()=>$('#loading').classList.add('hide'),500));
+  let toastTimer;
+  function showToast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1800)}
+
+  // SCENE 1
+  $('#btnEnter').addEventListener('click',()=>switchScene(2));
+
+  // SCENE 2
+  const factorySlides=$('#factorySlides'),factoryDots=$$('.factory-dot'),enterBtn=$('#btnStartGame');
+  let curSlide=0,tsX=0;
+  function goSlide(i){curSlide=Math.max(0,Math.min(2,i));factorySlides.style.transform=`translateX(-${curSlide*(100/3)}%)`;factoryDots.forEach((d,j)=>d.classList.toggle('active',j===curSlide));enterBtn.classList.toggle('show',curSlide===2)}
+  $('.factory-content').addEventListener('touchstart',e=>{tsX=e.touches[0].clientX},{passive:true});
+  $('.factory-content').addEventListener('touchend',e=>{const d=tsX-e.changedTouches[0].clientX;if(Math.abs(d)>40){if(d>0)goSlide(curSlide+1);else goSlide(curSlide-1)}});
+  factoryDots.forEach(d=>d.addEventListener('click',()=>goSlide(parseInt(d.dataset.dot))));
+  enterBtn.addEventListener('click',()=>switchScene(3));
+
+  function initBarrage(){
+    const msgs=['豪士豪士，好吃好吃！','🍞 真的好吃好吃！','透明工厂，真材实料！','0添加就是放心！','进口藜麦看得见！','无限回购ing...','36层开酥！','藜麦吐司 yyds','豪士=好吃！','工厂直供，品质保证','好吃好吃！打卡！','孩子超爱吃！','早餐必备豪士藜麦吐司'];
+    const track=$('#barrageTrack'),all=[...msgs,...msgs];
+    track.innerHTML=all.map((m,i)=>{const cls=['pink','blue','yel'][i%3];return `<span class="barrage-tag ${cls}">${m}</span>`}).join('');
+  }
+  initBarrage();
+
+  // SCENE 3 — DIY
+  let diyState={step:1,base:'全麦',toppings:[],quinoaSpread:0},quinoaClicks=0;
+  function initDIY(){
+    diyState={step:1,base:'全麦',toppings:[],quinoaSpread:0};quinoaClicks=0;quinoaSfxDone=false;
+    showStep(1);$('#diyStepNum').textContent='1';$('#diyStepName').textContent='选底料';
+    $('#toastIngredients').innerHTML='';$('#toastPreview').querySelector('.toast-emoji').textContent='🍞';
+    $('#quinoaProgress').style.width='0%';$('#quinoaDots').textContent='························';
+    $('#bakingOverlay').classList.remove('active');$('#scoreReveal').classList.remove('active');
+    $$('#panelStep1 .diy-card').forEach(c=>c.classList.toggle('selected',c.dataset.base==='全麦'));
+    $$('#panelStep3 .diy-topping').forEach(t=>t.classList.remove('selected'));
+    $$('.diy-card.expanded').forEach(c=>{c.classList.remove('expanded');c.style.transform='';});
+  }
+  function showStep(n){diyState.step=n;['panelStep1','panelStep2','panelStep3','panelStep4'].forEach((id,i)=>{const el=$('#'+id);if(i+1===n)el.classList.remove('hidden');else el.classList.add('hidden')})}
+
+  $$('#panelStep1 .diy-card').forEach(card=>{card.addEventListener('click',()=>{SFX.cardSelect();$$('#panelStep1 .diy-card').forEach(c=>c.classList.remove('selected'));card.classList.add('selected');diyState.base=card.dataset.base;const m={全麦:'🌾',原味:'🍞',黑麦:'🟤'};$('#toastPreview').querySelector('.toast-emoji').textContent=m[diyState.base]||'🍞'})});
+  $('#btnStep1').addEventListener('click',()=>{showStep(2);$('#diyStepNum').textContent='2';$('#diyStepName').textContent='铺藜麦'});
+
+  let quinoaSfxDone=false;
+  $('#diyCanvas').addEventListener('click',e=>{if(diyState.step!==2)return;SFX.quinoaTap();quinoaClicks++;const p=Math.min(100,quinoaClicks/25*100);$('#quinoaProgress').style.width=p+'%';const f=Math.floor(p/100*24);$('#quinoaDots').textContent='●'.repeat(Math.min(24,f))+'·'.repeat(Math.max(0,24-f));diyState.quinoaSpread=Math.min(100,p);if(p>=100){$('#btnStep2').classList.remove('hidden');$('#quinoaDots').textContent='🌾'.repeat(12);if(!quinoaSfxDone){SFX.quinoaFull();quinoaSfxDone=true}}});
+  $('#btnStep2').addEventListener('click',()=>{showStep(3);$('#diyStepNum').textContent='3';$('#diyStepName').textContent='加配料'});
+
+  $$('#panelStep3 .diy-topping').forEach(topping=>{topping.addEventListener('click',()=>{const n=topping.dataset.topping;if(topping.classList.contains('selected')){SFX.toppingRemove();topping.classList.remove('selected');diyState.toppings=diyState.toppings.filter(t=>t!==n)}else{if(diyState.toppings.length>=4){showToast('最多选 4 种配料哦');return}SFX.toppingAdd();topping.classList.add('selected');diyState.toppings.push(n)}updateToastIng()})});
+  $('#btnStep3').addEventListener('click',()=>{if(diyState.toppings.length===0){showToast('至少选 1 种配料吧~');return}showStep(4);$('#diyStepNum').textContent='4';$('#diyStepName').textContent='送烤箱';const m={全麦:'🌾',原味:'🍞',黑麦:'🟤'};$('#readyToast').textContent=m[diyState.base]||'🍞'});
+
+  function updateToastIng(){const m={安佳黄油:'🧈',天然蜂蜜:'🍯',坚果碎:'🥜',蔓越莓:'🫐',奇亚籽:'🌿',芝士:'🧀'};$('#toastIngredients').innerHTML=diyState.toppings.map(t=>`<span style="font-size:0.3rem">${m[t]||'✨'}</span>`).join('')}
+
+  $('#btnStep4').addEventListener('click',()=>{$('#bakingOverlay').classList.add('active');SFX.startFire();let s=3;$('#bakingCountdown').textContent=s;const cd=setInterval(()=>{s--;if(s<=0){clearInterval(cd);SFX.ovenDing();$('#bakingCountdown').textContent='叮！';setTimeout(()=>{$('#bakingOverlay').classList.remove('active');revealScore()},800)}else{SFX.fireCrackle();$('#bakingCountdown').textContent=s}},1000)});
+
+  function revealScore(){let s=40;if(diyState.base==='全麦')s+=10;else if(diyState.base==='黑麦')s+=8;else s+=5;s+=Math.floor(diyState.quinoaSpread/100*25);s+=diyState.toppings.length*6;const h=['天然蜂蜜','坚果碎','奇亚籽'].filter(t=>diyState.toppings.includes(t));s+=h.length*5;if(diyState.toppings.includes('安佳黄油')&&diyState.toppings.includes('芝士'))s+=5;s=Math.min(99,s);diyState.finalScore=s;$('#scoreValue').textContent=s;if(s>=90)$('#scoreComment').textContent='🏆 米其林配方！';else if(s>=75)$('#scoreComment').textContent='🌟 黄金配方！';else if(s>=60)$('#scoreComment').textContent='👍 美味配方！';else $('#scoreComment').textContent='🍞 初心配方！';$('#scoreReveal').classList.add('active');SFX.scoreReveal()}
+
+  $('#btnViewResult').addEventListener('click',()=>switchScene(4));
+
+  // SCENE 4
+  function renderResult(){const s=diyState.finalScore||70;let rk,t,st;if(s>=90){rk='🏆';t='米其林配方师';st='你的搭配堪称完美'}else if(s>=75){rk='🌟';t='黄金配方达人';st='手法娴熟 · 天赋异禀'}else if(s>=60){rk='👍';t='美味创造者';st='不错的搭配 · 继续加油'}else{rk='🍞';t='吐司新秀';st='敢于尝试就是最棒的'};$('#resultRank').textContent=rk;$('#resultTitle').textContent=t;$('#resultSubtitle').textContent=st;$('#resultScore').textContent=s;drawPoster(rk,t,st,s)}
+  function drawPoster(rk,t,st,s){
+    const pc=$('#posterCanvas'),W=375,H=380;pc.width=W*2;pc.height=H*2;pc.style.width='100%';pc.style.height='auto';const p=pc.getContext('2d');p.setTransform(1,0,0,1,0,0);p.scale(2,2);
+    p.fillStyle='#FFFAF5';p.fillRect(0,0,W,H);
+    p.fillStyle='rgba(255,107,138,.12)';p.beginPath();p.arc(300,60,90,0,Math.PI*2);p.fill();
+    p.fillStyle='rgba(75,156,211,.12)';p.beginPath();p.moveTo(40,40);p.lineTo(110,40);p.lineTo(75,100);p.closePath();p.fill();
+    p.fillStyle='rgba(255,217,61,.15)';p.fillRect(200,260,100,100);
+    p.fillStyle='#1A1A1A';p.fillRect(0,180,W,5);p.fillStyle='#FFFAF5';p.fillRect(0,180,W,2);
+    p.strokeStyle='#1A1A1A';p.lineWidth=4;p.strokeRect(10,10,W-20,H-20);
+    p.fillStyle='#FFD93D';p.fillRect(50,25,W-100,28);p.strokeStyle='#1A1A1A';p.lineWidth=3;p.strokeRect(50,25,W-100,28);
+    p.fillStyle='#1A1A1A';p.font='bold 15px "PingFang SC","Microsoft YaHei",sans-serif';p.textAlign='center';p.fillText('豪士藜麦吐司 · 专属配方认证',W/2,46);
+    p.font='50px serif';p.fillText(rk,W/2,105);
+    p.fillStyle='#FF6B8A';p.font='bold 26px "PingFang SC","Microsoft YaHei",sans-serif';p.fillText(t,W/2,148);
+    p.fillStyle='rgba(26,26,26,.4)';p.font='bold 12px "PingFang SC","Microsoft YaHei",sans-serif';p.fillText(st,W/2,172);
+    p.fillStyle='#1A1A1A';p.font='bold 52px "PingFang SC","Microsoft YaHei",sans-serif';p.fillText(s,W/2,228);
+    p.fillStyle='#FF6B8A';p.font='bold 13px "PingFang SC","Microsoft YaHei",sans-serif';p.fillText('配方得分',W/2,250);
+    p.fillStyle='#1A1A1A';p.font='bold 12px "PingFang SC","Microsoft YaHei",sans-serif';p.fillText('底料: '+diyState.base+'底 | 藜麦: '+Math.floor(diyState.quinoaSpread)+'%覆盖 | 配料: '+(diyState.toppings.join('、')||'无'),W/2,278);
+    p.fillStyle='#FF6B8A';p.font='bold 17px "PingFang SC","Microsoft YaHei",sans-serif';p.fillText('「豪士豪士，好吃好吃」',W/2,310);
+    p.fillStyle='rgba(0,0,0,.06)';p.fillRect(W/2-28,330,56,56);p.fillStyle='rgba(0,0,0,.2)';p.font='9px "PingFang SC","Microsoft YaHei",sans-serif';p.fillText('扫码购买',W/2,365);
+  }
+  $('#btnSavePoster').addEventListener('click',()=>{SFX.success();const a=document.createElement('a');a.download='豪士专属配方认证.png';a.href=$('#posterCanvas').toDataURL('image/png');a.click();showToast('海报已保存到相册 ✅')});
+  $('#btnShare').addEventListener('click',()=>switchScene(5));
+
+  // SCENE 5
+  let curCoupon='';
+  function renderCoupon(){const s=diyState.finalScore||70,b=s>=90?8:s>=75?5:3;$('#couponValue').textContent=b;const ch='ABCDEFGHJKMNPQRSTUVWXYZ23456789';curCoupon='HS';for(let i=0;i<6;i++)curCoupon+=ch[Math.floor(Math.random()*ch.length)];$('#couponCode').textContent=curCoupon;const e=new Date(Date.now()+86400000);$('#couponExpire').textContent='有效期至 '+e.toLocaleDateString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});$('#certifiedCount').textContent=(12000+Math.floor(Math.random()*3000)).toLocaleString()}
+  $('#btnUseCoupon').addEventListener('click',()=>window.open('https://haoshipin.tmall.com','_blank'));
+  $('#btnShareCoupon').addEventListener('click',()=>{if(navigator.share)navigator.share({title:'豪士藜麦吐司 · DIY 专属配方',text:'我刚在豪士 DIY 工坊调配出专属配方！豪士豪士，好吃好吃！快来领券 🍞',url:location.href}).catch(()=>{});else $('#shareOverlay').classList.add('show')});
+  $('#btnCopyCode').addEventListener('click',()=>{navigator.clipboard?.writeText(curCoupon).then(()=>showToast('券码已复制：'+curCoupon+' ✅')).catch(()=>showToast('券码：'+curCoupon+'  请截图保存'))});
+  $('#btnRestart').addEventListener('click',()=>{resetAll();switchScene(1)});
+  function resetAll(){diyState={step:1,base:'全麦',toppings:[],quinoaSpread:0};quinoaClicks=0;quinoaSfxDone=false}
+
+  document.addEventListener('touchmove',e=>{if(e.target.closest('#factorySlides')||e.target.closest('.factory-slides-wrap'))e.preventDefault()},{passive:false});
+  document.addEventListener('contextmenu',e=>{if(!e.target.closest('#posterCanvas')&&!e.target.closest('button'))e.preventDefault()});
+})();
+</script>
+</body>
+</html>
